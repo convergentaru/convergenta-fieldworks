@@ -28,6 +28,7 @@
 - [MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md) — рынки NL/EU/РФ, конкуренты, цены
 - [EXECUTION_ROADMAP.md](docs/EXECUTION_ROADMAP.md) — план 7/30/90 дней
 - [OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) · [DECISIONS.md](docs/DECISIONS.md)
+- [Результаты агентных компаний](docs/agent-companies/README.md) · [Расследование идей (CON-48)](docs/IDEAS-INVESTIGATION-2026-12-21.md)
 - [LAUNCH_REPORT.md](reports/LAUNCH_REPORT.md) — итоговый отчёт о запуске
 
 ## FieldOps — быстрый старт
