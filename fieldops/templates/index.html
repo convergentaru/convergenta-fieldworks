@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FieldOps — заявки и КП на автопилоте</title>
+<style>
+  :root{--bg:#0f172a;--card:#111c33;--line:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--blue:#38bdf8;--green:#34d399}
+  *{box-sizing:border-box} body{margin:0;font-family:"DejaVu Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:18px 24px;border-bottom:1px solid var(--line)} h1{margin:0;font-size:20px}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 24px 40px} @media(max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,textarea{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:#0f172a;color:var(--ink);font-size:14px}
+  textarea{min-height:130px}
+  button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;margin-top:10px;font-size:14px}
+  button.ghost{background:transparent;border:1px solid var(--blue);color:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px} th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:600} .num{text-align:right}
+  .total{font-size:20px;font-weight:700;color:var(--green)}
+  .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .warn{background:#78350f;color:#fde68a;padding:8px;border-radius:8px;margin-top:8px;font-size:13px}
+  .small{font-size:12px;color:var(--muted);margin-top:8px}
+  iframe{width:100%;height:320px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:10px}
+  code{color:var(--blue)} #status{font-size:13px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header><h1>FieldOps — приём заявок и коммерческие предложения</h1></header>
+<main>
+  <section class="card">
+    <h2 style="margin-top:0;font-size:16px">Входящая заявка</h2>
+    <label>Текст заявки клиента</label>
+    <textarea id="text" placeholder="Например: «Добрый день! Нужен срочный ремонт плоской кровли 300 м², течёт у примыкания, 2 воронки. Адрес: ул. Строителей, 10. Тел. +7 999 123-45-67»"></textarea>
+    <label>Клиент (для КП)</label><input id="client" value="ООО «Кровля-Сервис»">
+    <div style="display:flex;gap:10px"><button id="calc">Рассчитать и сохранить</button><button id="demo" class="ghost">Заполнить примером</button></div>
+    <div id="status"></div>
+    <div id="result"></div>
+  </section>
+  <section class="card">
+    <h2 style="margin-top:0;font-size:16px">Сохранённые заявки</h2>
+    <button id="refresh" class="ghost">Обновить</button>
+    <table id="list"></table>
+    <iframe id="offerFrame" title="Коммерческое предложение"></iframe>
+    <p class="small">API: <code>POST /api/estimate</code> {"text": "...", "client": "...", "save": true}; <code>GET /api/requests</code>; <code>GET /api/offers/&lt;id&gt;.html</code>. Расценки — плановые допущения, не оферта.</p>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const demoText = 'Добрый день! Нужен срочный ремонт плоской кровли 300 м², течёт у примыкания, 2 воронки. Адрес: ул. Строителей, 10. Тел. +7 999 123-45-67';
+$('demo').onclick = () => { $('text').value = demoText; };
+$('calc').onclick = async () => {
+  $('status').textContent = 'Расчёт…';
+  try {
+    const r = await fetch('/api/estimate', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({text: $('text').value, client: $('client').value, save: true})});
+    const data = await r.json();
+    if (!r.ok) { $('status').textContent = 'Ошибка: ' + (data.error || r.status); return; }
+    render(data);
+    $('status').textContent = 'Готово. Заявка сохранена.';
+    loadList();
+  } catch (e) { $('status').textContent = 'Ошибка соединения: ' + e.message; }
+};
+function render(data) {
+  const e = data.estimate, r = e.request;
+  let html = '<p class="small">Тип: <b>' + r.work_type + '</b> · площадь: ' + (r.area_m2 ?? '—') + ' м² · срочно: ' + (r.urgency ? 'да' : 'нет') + '</p>';
+  if (r.requires_clarification) html += '<div class="warn">' + r.clarification_questions.map(q => '• ' + q).join('<br>') + '</div>';
+  let rows = '<table><tr><th>Работа</th><th class="num">Кол-во</th><th>Ед.</th><th class="num">Цена</th><th class="num">Сумма</th></tr>';
+  e.lines.forEach(l => { rows += '<tr><td>' + l.name + '</td><td class="num">' + l.qty + '</td><td>' + l.unit + '</td><td class="num">' + l.unit_price.toLocaleString('ru-RU') + ' ₽</td><td class="num">' + l.sum.toLocaleString('ru-RU') + ' ₽</td></tr>'; });
+  rows += '</table>';
+  html += rows;
+  html += '<div class="row" style="margin-top:8px"><span>Итого без НДС</span><b>' + e.subtotal.toLocaleString('ru-RU') + ' ₽</b></div>';
+  html += '<div class="row"><span>НДС ' + Math.round(e.vat_rate*100) + '%</span><b>' + e.vat.toLocaleString('ru-RU') + ' ₽</b></div>';
+  html += '<div class="row" style="border:0"><span class="total">Итого с НДС</span><span class="total">' + e.total_with_vat.toLocaleString('ru-RU') + ' ₽</span></div>';
+  html += '<p class="small">' + e.disclaimer + '</p>';
+  $('result').innerHTML = html;
+}
+async function loadList() {
+  const r = await fetch('/api/requests'); const rows = await r.json();
+  let html = '<tr><th>#</th><th>Создана</th><th>Клиент</th><th>Сумма с НДС</th></tr>';
+  rows.forEach(x => { html += '<tr data-id="' + x.id + '" style="cursor:pointer"><td>' + x.id + '</td><td>' + (x.created_at||'').slice(0,16).replace('T',' ') + '</td><td>' + (x.client||'') + '</td><td>' + (x.total_with_vat ? x.total_with_vat.toLocaleString('ru-RU') + ' ₽' : '—') + '</td></tr>'; });
+  $('list').innerHTML = html;
+  $('list').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => {
+    $('offerFrame').src = '/api/offers/' + tr.dataset.id + '.html';
+  });
+}
+$('refresh').onclick = loadList;
+loadList();
+</script>
+</body>
+</html>

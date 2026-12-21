@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONVERGENTA FieldOps — AI-автоматизация заявок и КП для строительных компаний</title>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#0ea5e9;--dark:#0b1220}
+  *{box-sizing:border-box} body{margin:0;font-family:"DejaVu Sans",system-ui,sans-serif;color:var(--ink);line-height:1.5;background:#fff}
+  header{background:var(--dark);color:#e2e8f0;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header b{letter-spacing:.5px} nav a{color:#94a3b8;text-decoration:none;margin-left:16px;font-size:14px}
+  .hero{padding:56px 24px;background:linear-gradient(135deg,#0b1220,#13233d);color:#e2e8f0}
+  .hero .wrap{max-width:1040px;margin:0 auto}
+  .hero h1{font-size:34px;margin:0 0 12px;line-height:1.2} .hero p{color:#94a3b8;font-size:17px;max-width:720px}
+  .cta{display:inline-block;background:var(--accent);color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;margin-top:14px;font-weight:600}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 24px}
+  h2{font-size:24px;margin:0 0 16px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+  .card h3{margin:0 0 8px;font-size:17px} .card .price{font-size:22px;font-weight:700;color:var(--accent)} .card ul{padding-left:18px;margin:10px 0 0;font-size:14px;color:#334155}
+  .muted{color:var(--muted);font-size:14px}
+  .calc{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.calc{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
+  button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;margin-top:12px;font-size:14px}
+  .out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;white-space:pre-wrap;min-height:120px}
+  footer{background:var(--dark);color:#94a3b8;padding:24px;font-size:13px;text-align:center}
+  .pill{display:inline-block;background:#e0f2fe;color:#0369a1;border-radius:999px;padding:3px 10px;font-size:12px;margin-right:6px;margin-top:6px}
+  ol{color:#334155}
+</style>
+</head>
+<body>
+<header>
+  <b>CONVERGENTA FieldOps</b>
+  <nav><a href="#packages">Пакеты</a><a href="#calc">Расчёт</a><a href="#how">Как работает</a><a href="#contact">Контакт</a></nav>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <h1>Заявка клиента — это готовое коммерческое предложение за 2 минуты</h1>
+    <p>FieldOps автоматизирует приём заявок, расчёт стоимости работ и подготовку КП для строительных, кровельных и ремонтных компаний. Меньше ручной работы — быстрее ответ клиенту — больше сделок.</p>
+    <a class="cta" href="#calc">Рассчитать пилот</a>
+    <div>
+      <span class="pill">Кровельные компании</span><span class="pill">Ремонтные бригады</span>
+      <span class="pill">Строительные подрядчики</span><span class="pill">Мастерские</span>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <h2 id="how">Что делает FieldOps</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Принимает заявку</h3><p class="muted">Текст из WhatsApp/Telegram/почты/сайта: площадь, тип работ, срочность, адрес, контакт.</p></div>
+    <div class="card"><h3>2. Считает смету</h3><p class="muted">По вашему прайсу: работы, материалы, воронки, примыкания, срочность, НДС.</p></div>
+    <div class="card"><h3>3. Готовит КП</h3><p class="muted">Печатное КП и PDF, сохраняет историю заявок, подсказывает, что уточнить у клиента.</p></div>
+    <div class="card"><h3>4. Не выдумывает</h3><p class="muted">Если данных не хватает — задаёт вопрос. Все цифры — из прайса компании.</p></div>
+  </div>
+
+  <h2 id="packages" style="margin-top:40px">Три пакета</h2>
+  <div class="grid">
+    <div class="card"><h3>Старт</h3><div class="price">от 15 000 ₽</div><ul><li>Приём заявок из текста</li><li>Расчёт по вашему прайсу</li><li>КП в PDF/HTML</li><li>Настройка 1 услуги</li></ul></div>
+    <div class="card"><h3>Пилот</h3><div class="price">от 40 000 ₽</div><ul><li>Всё из «Старт»</li><li>2–3 услуги и сценария</li><li>Шаблоны КП с вашим брендом</li><li>Журнал заявок и контроль</li><li>Обучение сотрудников</li></ul></div>
+    <div class="card"><h3>Сопровождение</h3><div class="price">от 8 000 ₽/мес</div><ul><li>Поддержка и обновления</li><li>Добавление услуг/прайсов</li><li>Отчёты по заявкам</li><li>Развитие под процессы компании</li></ul></div>
+  </div>
+  <p class="muted" style="margin-top:10px">Цены ориентировочные для обсуждения пилотов; не публичная оферта. Стоимость подтверждается после короткого аудита процесса.</p>
+
+  <h2 id="calc" style="margin-top:40px">Демо-расчёт</h2>
+  <div class="calc">
+    <div>
+      <label>Тип работ</label>
+      <select id="type">
+        <option value="repair1">Ремонт, 1 слой (750 ₽/м²)</option>
+        <option value="repair2">Ремонт, 2 слоя (950 ₽/м²)</option>
+        <option value="replace">Полная замена (1100 ₽/м² + демонтаж 350 ₽/м²)</option>
+        <option value="inspect">Обследование с отчётом (12 000 ₽)</option>
+      </select>
+      <label>Площадь, м²</label><input id="area" type="number" value="300" min="0">
+      <label>Срочный выезд (+5 000 ₽)</label>
+      <select id="urgent"><option value="0">Нет</option><option value="1">Да</option></select>
+      <label>Воронки, шт. (2 500 ₽/шт.)</label><input id="drains" type="number" value="0" min="0">
+      <button id="go">Рассчитать</button>
+      <p class="muted">Демо-расчёт по плановым расценкам. Итоговая смета — после осмотра. НДС 22%.</p>
+    </div>
+    <div class="out" id="out">Нажмите «Рассчитать».</div>
+  </div>
+
+  <h2 id="contact" style="margin-top:40px">Как начать</h2>
+  <ol>
+    <li>Пришлите пример заявки и ваш прайс-лист.</li>
+    <li>Мы настраиваем демо на ваших цифрах и показываем КП.</li>
+    <li>Пилот на 2–4 недели: считаем время на КП и конверсию.</li>
+    <li>При подтверждённой пользе — рабочий контур и сопровождение.</li>
+  </ol>
+  <p class="muted">Демонстратор кода и API: репозиторий <b>convergenta-fieldworks</b> (раздел <code>fieldops/</code>). Контакты: заполняются владельцем перед публикацией; примеры e-mail сейчас — заглушки.</p>
+</div>
+<footer>CONVERGENTA FieldOps · демонстрационная посадочная страница · 2026</footer>
+<script>
+const P = {repair1:{unit:750,demo:0,label:'Ремонт, 1 слой'}, repair2:{unit:950,demo:150,label:'Ремонт, 2 слоя'}, replace:{unit:1100,demo:350,label:'Полная замена'}, inspect:{fixed:12000,label:'Обследование'}};
+function fmt(n){return n.toLocaleString('ru-RU') + ' ₽';}
+document.getElementById('go').onclick = () => {
+  const t = document.getElementById('type').value;
+  const area = Math.max(0, parseFloat(document.getElementById('area').value) || 0);
+  const urgent = parseInt(document.getElementById('urgent').value);
+  const drains = Math.max(0, parseInt(document.getElementById('drains').value) || 0);
+  const lines = [];
+  let base = 0;
+  if (t === 'inspect') { lines.push('Обследование с отчётом: ' + fmt(12000)); base = 12000; }
+  else {
+    const p = P[t];
+    if (p.demo) { const d = Math.round(area * p.demo); lines.push('Демонтаж: ' + area + ' м² × ' + p.demo + ' ₽ = ' + fmt(d)); base += d; }
+    const s = Math.round(area * p.unit); lines.push(p.label + ': ' + area + ' м² × ' + p.unit + ' ₽ = ' + fmt(s)); base += s;
+    if (drains) { const dr = drains * 2500; lines.push('Воронки: ' + drains + ' шт. × 2 500 ₽ = ' + fmt(dr)); base += dr; }
+    if (urgent) { lines.push('Срочный выезд: ' + fmt(5000)); base += 5000; }
+    if (base > 0 && base < 15000) { lines.push('Минимальная сумма заказа: доплата ' + fmt(15000-base)); base = 15000; }
+  }
+  const vat = Math.round(base * 0.22);
+  document.getElementById('out').textContent = lines.join('\n') + '\n\nИтого без НДС: ' + fmt(base) + '\nНДС 22%: ' + fmt(vat) + '\nИТОГО с НДС: ' + fmt(base + vat) + '\n\nПредварительный расчёт, не оферта.';
+};
+</script>
+</body>
+</html>
